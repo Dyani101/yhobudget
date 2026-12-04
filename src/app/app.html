@@ -23,6 +23,9 @@
           Your synthetic starter data is saved locally
           <strong>({{ data.categories.length }} categories)</strong>.
         </span>
+        @if (budgetState.ledger(); as ledger) {
+          <span>{{ ledger.entries.length }} ledger entries replayed by the financial engine.</span>
+        }
       </div>
     }
   </section>
