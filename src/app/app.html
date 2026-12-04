@@ -1,0 +1,52 @@
+<main class="app-shell">
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="YhoBudget home">Yho<span>Budget</span></a>
+    <span class="offline-label">Private by default · Stored on this device</span>
+  </header>
+
+  <section class="welcome" aria-labelledby="welcome-title">
+    <p class="eyebrow">PERSONAL FINANCE, MADE CLEARER</p>
+    <h1 id="welcome-title">Make room for what matters.</h1>
+    <p class="intro">
+      A thoughtful place to plan your monthly budget and understand where your money goes.
+    </p>
+
+    @if (budgetState.error(); as error) {
+      <div class="status status--error" role="alert">
+        <strong>Your budget data could not be loaded.</strong>
+        <span>{{ error }}</span>
+      </div>
+    } @else if (budgetState.data(); as data) {
+      <div class="status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>
+          Your synthetic starter data is saved locally
+          <strong>({{ data.categories.length }} categories)</strong>.
+        </span>
+      </div>
+    }
+  </section>
+
+  <section class="feature-list" aria-label="YhoBudget foundations">
+    <article class="feature-card">
+      <span class="feature-number" aria-hidden="true">01</span>
+      <h2>Plan monthly</h2>
+      <p>Set an income plan and give every category a clear purpose.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-number" aria-hidden="true">02</span>
+      <h2>Track simply</h2>
+      <p>Keep income and spending together in a useful monthly view.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-number" aria-hidden="true">03</span>
+      <h2>Stay prepared</h2>
+      <p>Understand upcoming recurring costs and compare your months.</p>
+    </article>
+  </section>
+
+  <footer class="footer">
+    <span>Built for everyday budgeting in South Africa.</span>
+    <span>ZAR · Rands and cents</span>
+  </footer>
+</main>
